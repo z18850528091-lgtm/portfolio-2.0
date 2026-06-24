@@ -1,0 +1,235 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-display: "Space Grotesk", sans-serif;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 25s linear infinite;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Custom Hide Scrollbar generic utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Base custom selection tint */
+::selection {
+  background-color: rgba(59, 130, 246, 0.25);
+  color: #ffffff;
+}
+
+/* Premium kinetic glowing effects matching speed-trail references */
+.kinetic-blur-bg {
+  background: radial-gradient(circle at 60% 40%, rgba(59, 130, 246, 0.15), rgba(6, 182, 212, 0.05), transparent 60%);
+}
+
+.speed-gradient {
+  background: linear-gradient(90deg, #1d4ed8 0%, #3b82f6 30%, #60a5fa 50%, #06b6d4 70%, #1e40af 100%);
+  background-size: 200% auto;
+  animation: shunt 4s linear infinite;
+}
+
+@keyframes shunt {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* --- Interactive Folder Animation Styles --- */
+:root {
+  --folder-color: #3b82f6; /* Styled to match user portfolio's primary brand indigo/blue */
+  --folder-back-color: #1d4ed8;
+  --paper-1: #e2e8f0;
+  --paper-2: #f1f5f9;
+  --paper-3: #ffffff;
+}
+
+.folder {
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  cursor: pointer;
+  position: relative;
+  perspective: 1000px; /* Enable 3D perspective for folding style */
+}
+
+.folder:not(.folder--click):hover {
+  transform: translateY(-12px) scale(1.05);
+}
+
+.folder:not(.folder--click):hover .paper:nth-of-type(1) {
+  transform: translate(-50%, -22%);
+}
+
+.folder:not(.folder--click):hover .paper:nth-of-type(2) {
+  transform: translate(-50%, -15%);
+}
+
+.folder:not(.folder--click):hover .paper:nth-of-type(3) {
+  transform: translate(-50%, -8%);
+}
+
+.folder:not(.folder--click):hover .folder__front {
+  transform: skew(15deg) scaleY(0.6);
+}
+
+.folder.open {
+  transform: translateY(-15px) scale(1.08);
+}
+
+.folder.open .paper:nth-of-type(1) {
+  transform: translate(-120%, -70%) rotateZ(-15deg);
+}
+
+.folder.open .paper:nth-of-type(1):hover {
+  transform: translate(-120%, -70%) rotateZ(-15deg) scale(1.1);
+  z-index: 15;
+}
+
+.folder.open .paper:nth-of-type(2) {
+  transform: translate(10%, -70%) rotateZ(15deg);
+}
+
+.folder.open .paper:nth-of-type(2):hover {
+  transform: translate(10%, -70%) rotateZ(15deg) scale(1.1);
+  z-index: 15;
+}
+
+.folder.open .paper:nth-of-type(3) {
+  transform: translate(-50%, -100%) rotateZ(5deg);
+}
+
+.folder.open .paper:nth-of-type(3):hover {
+  transform: translate(-50%, -100%) rotateZ(5deg) scale(1.1);
+  z-index: 15;
+}
+
+.folder.open .folder__front {
+  transform: skew(15deg) scaleY(0.6);
+}
+
+.folder__back {
+  position: relative;
+  width: 170px;
+  height: 125px;
+  background: var(--folder-back-color);
+  border-radius: 0px 16px 16px 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease-in-out;
+}
+
+@media (min-width: 640px) {
+  .folder__back {
+    width: 220px;
+    height: 165px;
+  }
+}
+
+.folder__back::after {
+  position: absolute;
+  z-index: 0;
+  bottom: 98%;
+  left: 0;
+  content: '';
+  width: 50px;
+  height: 18px;
+  background: var(--folder-back-color);
+  border-radius: 10px 10px 0 0;
+}
+
+@media (min-width: 640px) {
+  .folder__back::after {
+    width: 70px;
+    height: 24px;
+    border-radius: 12px 12px 0 0;
+  }
+}
+
+.paper {
+  position: absolute;
+  z-index: 2;
+  bottom: 10%;
+  left: 50%;
+  transform: translate(-50%, 10%);
+  width: 82%;
+  height: 85%;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.15);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.paper:nth-of-type(1) {
+  z-index: 1;
+}
+
+.paper:nth-of-type(2) {
+  background: #ffffff;
+  width: 88%;
+  height: 78%;
+  z-index: 2;
+}
+
+.paper:nth-of-type(3) {
+  background: #ffffff;
+  width: 92%;
+  height: 70%;
+  z-index: 3;
+}
+
+.folder__front {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--folder-color);
+  border-radius: 0 16px 16px 16px;
+  transform-origin: bottom;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.15);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Remove .right from fold-down layout since folder__front is now one piece */
+
+.folder:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+
