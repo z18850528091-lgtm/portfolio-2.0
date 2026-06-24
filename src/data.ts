@@ -4,6 +4,13 @@
  */
 
 import { Project, Experience, BeyondItem } from './types';
+import {
+  beyondDesignPhoto,
+  projectLightAiImage,
+  projectLudashiImage,
+  projectTencentImage,
+  projectTiejiaImage,
+} from './assets/images';
 
 export const PERSONAL_INFO = {
   name: '赵睿达',
@@ -44,7 +51,7 @@ export const PROJECTS: Project[] = [
     category: 'mobile',
     tags: ['产品体验优化', '用研与分析', '交易闭环', 'UI规范'],
     description: '面向二手工程设备交易平台，统筹参与移动端全链路体验优化。覆盖买车、卖车、估价、评价等关键核心链路。通过早期用研分析与中后期界面设计、统一微视觉，打通直觉操作大闭环。',
-    image: '/src/assets/images/regenerated_image_1782160904646.png',
+    image: projectTiejiaImage,
     year: '2024',
     role: '产品体验设计师',
     metrics: ['搜索过滤器找车效率显著重构', '经纪人沟通体验流畅度改善', '多指标表单上传流程精简操作项'],
@@ -71,7 +78,7 @@ export const PROJECTS: Project[] = [
     category: 'web',
     tags: ['AI 画布', '组件库建设', '腾讯 SSV', 'Web & Mobile 协同'],
     description: '在厦门两万里实习期间，深度承担 Light AI 画布相关视觉推推演，协助搭建并积极维护前端组件库。同时承担腾讯 SSV 社会价值相关协作平台的多终端（移动端与Web服务端）高画质界面输出与落地规范。',
-    image: '/src/assets/images/regenerated_image_1782161880063.png',
+    image: projectLightAiImage,
     year: '2025',
     role: 'UX / UI 核心设计师',
     metrics: ['设计资产跨团队复用率攀升', '单页面高还原度出图周期精减约15%', '多机型走查红线完成度突破 100%'],
@@ -98,7 +105,7 @@ export const PROJECTS: Project[] = [
     category: 'web',
     tags: ['超级回收站', 'PC端弹窗', '鲁大师工具', '桌面时钟'],
     description: '在鲁大师实习期间，独立负责超级回收站、精致桌面时钟、清理大师等高频千万级流量工具卡片及PC客户端全局弹窗交互、UI设计，全面统一多平台的视觉语言和流畅性。',
-    image: '/src/assets/images/regenerated_image_1782162660580.png',
+    image: projectLudashiImage,
     year: '2025',
     role: 'UI设计师',
     metrics: ['旗下超级回收站等多模块已上线上线', 'PC端弹窗信息获取耗时显著减弱', '全平台客户端视觉大统一率极佳'],
@@ -125,7 +132,7 @@ export const PROJECTS: Project[] = [
     category: 'mobile',
     tags: ['探元小程序', '弹窗动效', '详情页架构', '爱奇艺换肤'],
     description: '负责腾讯探元博物馆小程序极优详情页面的设计升级，优化移动长轴页面阅读排班秩序；独立主导野朋友小程序弹窗、多个二级页面及爱奇艺换肤界面的设计走查与高百分百反馈修正。',
-    image: '/src/assets/images/regenerated_image_1782234432789.png',
+    image: projectTencentImage,
     year: '2025',
     role: 'UX/UI设计师',
     metrics: ['优化页面详情层级认知流速', '野朋友二级页走查细节问题100%完成率', '爱奇艺多设备皮肤换装顺利兼容'],
@@ -200,7 +207,7 @@ export const BEYOND_ITEMS: BeyondItem[] = [
     title: '智能进化：前沿 Midjourney、WebUI 与创意提示工程深度流转',
     category: 'AI-POWERED INSPIRED CREATIVE',
     description: '通过搭建 Stable Diffusion 与 中英文专属微调大模型，将 Midjourney 的高精度材质质感与 UI 视觉微动效结合，极速完成复杂的多机型应用与创意界面微磨砂玻璃质感设计打样。',
-    image: '/src/assets/images/beyond_design_photo_1781855394408.jpg',
+    image: beyondDesignPhoto,
     year: '2024 - 2026',
     story: '对我个人而言，AI 设计绝对不仅是一个画图的工具，而是作为整个 UI 创意脑暴的效率中控台。通过深度部署 WebUI 与建立工作流，我能够在几分钟内就得到极具磨砂流体视差感的 UI 面板雏形。然后在 Figma 中对其进行手工细节提炼，建立完整的 Auto-layout 组件。这极大扩宽了我在“高阶概念界面设计”上的创意上限，让我能把绝大部分精力集中在打磨逻辑底模、规范大一统和无极走查等核心高门槛体验上。'
   },
