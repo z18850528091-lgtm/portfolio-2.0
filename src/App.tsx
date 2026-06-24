@@ -395,7 +395,7 @@ export default function App() {
                   <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-neutral-100 border-2 border-white shadow-md ring-4 ring-neutral-100/30">
                     <img
                       id="portrait-img"
-                      src="/src/assets/images/user_portrait_1782122413698_1782123197052.jpg"
+                      src="/src/assets/images/1.jpg"
                       alt={PERSONAL_INFO.engName}
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover transition-all duration-700 ease-in-out scale-100 group-hover/portrait:scale-[1.04]"
